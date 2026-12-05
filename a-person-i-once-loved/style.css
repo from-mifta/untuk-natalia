@@ -1,0 +1,463 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+}
+
+:root {
+  --h: 1;
+  --main-color: #745e49;
+  --pu-bg: #fdf6d8;
+  --top-bg: #fee17b;
+  --bg-main: #fbf0d0;
+  --line: #ddd3b0;
+  --border: 3px solid var(--main-color);
+}
+
+.preload {
+  background: var(--bg-main);
+  z-index: 99;
+  gap: 10px;
+}
+
+.preload div {
+  height: 16px;
+  width: 16px;
+  background: var(--main-color);
+  border-radius: 50%;
+  transform: translateY(-5px);
+  animation: anm-preload 1s ease-in-out infinite;
+}
+
+.preload div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.preload div:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes anm-preload {
+  0%,
+  100% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.open .card {
+  text-align: center;
+  padding: 20px 30px;
+  background: var(--pu-bg);
+  background: #fff;
+  border-radius: 16px;
+
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--main-color);
+  opacity: 0;
+  animation-delay: var(--s) !important;
+}
+
+.open {
+  transition: 1s ease all;
+}
+
+.open:not(.show) .card {
+  transform: translateX(calc(var(--x) * 100vh)) translateY(calc(var(--y) * 100vh));
+}
+
+.open.show .card {
+  animation: anm-img-bg 1s ease forwards;
+}
+
+.open p {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--main-color);
+}
+
+.open .card .mail-icon {
+  height: 70px;
+  margin: 20px 0;
+  animation: anm-jj 1s ease infinite;
+  cursor: pointer;
+}
+
+@keyframes anm-jj {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-main);
+}
+
+.bg .v,
+.bg .h {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+.bg .h {
+  flex-direction: column;
+}
+
+.bg .v > div {
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+}
+
+.bg .h > div {
+  height: 2px;
+  width: 100%;
+  background: var(--line);
+}
+
+.bg img {
+  position: absolute;
+  filter: drop-shadow(3px 3px 0 #745e49);
+  animation-delay: var(--s) !important;
+  opacity: 0;
+}
+
+.bg:not(.show) img {
+  transform: translateX(calc(var(--x) * 100vh)) translateY(calc(var(--y) * 100vh));
+}
+
+.bg.show img {
+  animation: anm-img-bg 1s ease forwards;
+}
+
+@keyframes anm-img-bg {
+  from {
+    transform: translateX(calc(var(--x) * 100vh)) translateY(calc(var(--y) * 100vh));
+  }
+  to {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes anm-img-bg2 {
+  from {
+    transform: translateX(calc(var(--x) * 100vh)) translateY(calc(var(--y) * 100vh)) scaleX(-1);
+  }
+  to {
+    transform: translateX(0) translateY(0) scaleX(-1);
+    opacity: 1;
+  }
+}
+
+.blb1 {
+  height: calc(var(--h) * 25vh);
+}
+
+.blb2 {
+  transform: rotate(-170deg);
+  height: calc(var(--h) * 40vh);
+  right: calc(var(--h) * -7vh);
+  bottom: calc(var(--h) * -17vh);
+  /* border: 2px solid black; */
+}
+
+.blb3 {
+  height: calc(var(--h) * 30vh);
+  transform: scaleX(-1);
+  right: 0;
+}
+
+.blb4 {
+  height: calc(var(--h) * 28vh);
+  /* transform: scaleX(-1); */
+  bottom: calc(var(--h) * -4vh);
+  left: calc(var(--h) * -3vh);
+}
+
+.lf1 {
+  height: calc(var(--h) * 35vh);
+  bottom: calc(var(--h) * -6vh);
+  left: calc(var(--h) * -5vh);
+}
+
+.lf2 {
+  transform: rotate(28deg);
+  height: calc(var(--h) * 35vh);
+  top: calc(var(--h) * -8vh);
+  right: calc(var(--h) * -2vh);
+}
+
+.bg .flower {
+  height: calc(var(--h) * 20vh);
+  bottom: calc(var(--h) * 1vh);
+  left: calc(var(--h) * 1vh);
+  transform: scaleX(-1);
+
+  filter: drop-shadow(-3px 3px 0 #745e49);
+}
+
+.bg.show .flower {
+  animation: anm-img-bg2 1s ease forwards;
+}
+
+.cloud {
+  height: calc(var(--h) * 22vh);
+}
+
+.cloud1 {
+  left: calc(var(--h) * -10vh);
+  top: calc(var(--h) * 5vh);
+}
+
+.cloud2 {
+  right: calc(var(--h) * -10vh);
+  top: calc(var(--h) * 25vh);
+}
+
+.sun {
+  height: calc(var(--h) * 25vh);
+  right: calc(var(--h) * 10vh);
+  top: calc(var(--h) * -5vh);
+}
+
+.pagar {
+  height: calc(var(--h) * 22vh);
+  bottom: calc(var(--h) * -1vh);
+  right: calc(var(--h) * -1vh);
+}
+
+.container,
+.preload,
+.open {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container:not(.show) {
+  display: none;
+}
+
+.pu {
+  background: var(--pu-bg);
+  width: 80vw;
+  max-width: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: var(--border);
+  animation: anm-pop-show 0.3s ease;
+  -webkit-animation: anm-pop-show 0.3s ease;
+  box-shadow: 3px 3px 0 var(--main-color);
+}
+
+.t {
+  height: 40px;
+  width: 100%;
+  background: var(--top-bg);
+  border-bottom: var(--border);
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.t .b {
+  height: 24px;
+  width: 24px;
+  border: var(--border);
+  background: var(--pu-bg);
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  /* padding: 2px; */
+}
+
+.t .b:nth-child(1) {
+  align-items: end;
+  padding: 2px;
+}
+.t .b:nth-child(1) div {
+  height: 3px;
+  width: 20px;
+  border-radius: 1.5px;
+  background: var(--main-color);
+}
+
+.t .b:nth-child(2) {
+  align-items: center;
+  padding: 2px;
+}
+.t .b:nth-child(2) div {
+  height: 100%;
+  width: 100%;
+  border-radius: 2px;
+  border: var(--border);
+}
+
+.t .b:nth-child(3) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.t .b:nth-child(3) div {
+  height: 3px;
+  width: 100%;
+  border-radius: 1.5px;
+  background: var(--main-color);
+}
+
+.t .b:nth-child(3) div:nth-child(1) {
+  transform: translateY(1.5px) rotateZ(45deg);
+}
+
+.t .b:nth-child(3) div:nth-child(2) {
+  transform: translateY(-1.5px) rotateZ(-45deg);
+}
+
+.c {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.c p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--main-color);
+}
+
+.c button {
+  margin-top: 20px;
+  font-size: 1rem;
+  padding: 5px 20px;
+  font-weight: 700;
+  color: white;
+  background: var(--main-color);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.c textarea {
+  width: 90%;
+  margin-top: 20px;
+  padding: 10px;
+  color: var(--main-color);
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+
+  height: 140px;
+  outline: none;
+  font-size: 1.1em;
+  resize: none;
+  font-weight: bold;
+
+  box-shadow: inset 2px 2px 7px rgba(0, 0, 0, 0.2);
+
+  /* box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.263), 1px 1px 2px white !important; */
+  /* border: 2px solid var(--main-color); */
+}
+
+textarea:focus {
+  outline: none !important;
+}
+
+.pu:not(:last-child) {
+  display: none;
+}
+
+.container.alert {
+  display: none;
+}
+
+.container.alert.show {
+  display: flex;
+}
+
+@keyframes anm-pop-show {
+  0% {
+    transform: scale(0.7);
+  }
+  45% {
+    transform: scale(1.05);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 50px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 6px;
+  color: var(--main-color);
+  background: conic-gradient(from 135deg at top, currentColor 90deg, #0000 0) 0 calc(50% - 4px) / 17px 8.5px,
+    radial-gradient(farthest-side at bottom left, #0000 calc(100% - 6px), currentColor calc(100% - 5px) 99%, #0000) top right/50% 50% content-box content-box,
+    radial-gradient(farthest-side at top, #0000 calc(100% - 6px), currentColor calc(100% - 5px) 99%, #0000) bottom / 100% 50% content-box content-box;
+  background-repeat: no-repeat;
+  animation: l11 1s infinite linear;
+  margin-bottom: 15px;
+  margin-top: 5px;
+}
+@keyframes l11 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  :root {
+    --h: calc(0.7 * 100vw / 58vh);
+
+    /* --h: 0.7; */
+  }
+}
+
+/* @media screen and (max-width: 420px) {
+  :root {
+    --h: 0.6;
+  }
+} */
+
+.hide {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
